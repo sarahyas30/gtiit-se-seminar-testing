@@ -1,0 +1,5 @@
+cn\edu\gtiit\game2048\Board$Direction.class
+cn\edu\gtiit\game2048\Board$Position.class
+cn\edu\gtiit\game2048\Board.class
+cn\edu\gtiit\game2048\Cell.class
+cn\edu\gtiit\game2048\MainCLI.class
