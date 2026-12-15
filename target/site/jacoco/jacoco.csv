@@ -1,0 +1,5 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+2048 lab: testing and debugging,cn.edu.gtiit.game2048,Cell,5,136,1,31,1,29,1,24,0,9
+2048 lab: testing and debugging,cn.edu.gtiit.game2048,Board.Direction,0,27,0,0,0,2,0,1,0,1
+2048 lab: testing and debugging,cn.edu.gtiit.game2048,Board,123,1140,18,148,19,200,17,94,2,25
+2048 lab: testing and debugging,cn.edu.gtiit.game2048,Board.Position,6,9,0,0,1,1,1,1,1,1

@@ -72,7 +72,10 @@ public final class Cell {
         if (other == null){
             throw new NullPointerException("other shouldn't be null");
         }
-        return !this.isEmpty() && this.value == other.value;
+        if (value == 0 || other.value == 0){
+            return false;
+        }
+        return this.value == other.value;
     }
 
     /**
@@ -89,11 +92,11 @@ public final class Cell {
         if (other == null){
             throw new NullPointerException("other shouldn't be null");
         }
+        if (value + other.value < 0){      //value > Integer.MAX_VALUE / 2
+            throw new IllegalArgumentException("Merged values overflow");
+        }
         if (!canMergeWith(other)){
             throw new IllegalArgumentException("Cells cannot be merged");
-        }
-        if (value > Integer.MAX_VALUE / 2){
-            throw new IllegalArgumentException("Merged values overflow");
         }
         return new Cell (value + other.value);      //at this point value==other.value
     }

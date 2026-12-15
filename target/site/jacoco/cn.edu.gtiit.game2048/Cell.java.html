@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Cell.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">2048 lab: testing and debugging</a> &gt; <a href="index.source.html" class="el_package">cn.edu.gtiit.game2048</a> &gt; <span class="el_source">Cell.java</span></div><h1>Cell.java</h1><pre class="source lang-java linenums">package cn.edu.gtiit.game2048;
+
+import java.util.Objects;
+
+/**
+ * A single cell of the 2048 board.
+ *
+ * &lt;p&gt;A cell is either empty (value 0) or holds a tile whose value is a power of two
+ * greater than or equal to 2 (2, 4, 8, 16, ...).
+ *
+ * &lt;p&gt;Representation invariant: {@code value == 0}, or {@code value &gt;= 2} and
+ * {@code value} is a power of two.
+ *
+ * &lt;p&gt;Cells are immutable: once created, a cell never changes its value.
+ */
+public final class Cell {
+
+    /**
+     * The empty cell (value 0).
+     */
+<span class="fc" id="L21">    public static final Cell EMPTY = new Cell(0);</span>
+
+    /**
+     * The value of the cell: 0 for an empty cell, otherwise a power of two &amp;gt;= 2.
+     */
+    private final int value;
+
+    /**
+     * Creates a cell with the given value.
+     *
+     * @param value 0 for an empty cell, or a power of two greater than or equal to 2
+     * @throws IllegalArgumentException if {@code value} is negative, or if it is positive
+     *                                  but not a power of two greater than or equal to 2
+     */
+<span class="fc" id="L35">    public Cell(int value) {</span>
+<span class="fc bfc" id="L36" title="All 2 branches covered.">        if (value &lt; 0) {</span>
+<span class="fc" id="L37">            throw new IllegalArgumentException(&quot;Cell value cannot be negative: &quot; + value);</span>
+        }
+<span class="fc bfc" id="L39" title="All 4 branches covered.">        if (value &gt; 0 &amp;&amp; value % 2 != 0) {</span>
+<span class="fc" id="L40">            throw new IllegalArgumentException(&quot;Cell value must be a power of two &gt;= 2: &quot; + value);</span>
+        }
+<span class="fc" id="L42">        this.value = value;</span>
+<span class="fc" id="L43">    }</span>
+
+    /**
+     * Checks whether this cell is empty.
+     *
+     * @return {@code true} if and only if the value of this cell is 0
+     */
+    public boolean isEmpty() {
+<span class="fc bfc" id="L51" title="All 2 branches covered.">        return value == 0;</span>
+    }
+
+    /**
+     * Returns the value of this cell.
+     *
+     * @return the value of this cell (0 for an empty cell)
+     */
+    public int getValue() {
+<span class="fc" id="L60">        return value;</span>
+    }
+
+    /**
+     * Checks whether this cell can merge with another cell.
+     * Two cells can merge if and only if both are non-empty and they have the same value.
+     *
+     * @param other the other cell
+     * @return {@code true} if this cell and {@code other} can merge
+     * @throws NullPointerException if {@code other} is {@code null}
+     */
+    public boolean canMergeWith(Cell other) {
+<span class="fc bfc" id="L72" title="All 2 branches covered.">        if (other == null){</span>
+<span class="fc" id="L73">            throw new NullPointerException(&quot;other shouldn't be null&quot;);</span>
+        }
+<span class="fc bfc" id="L75" title="All 4 branches covered.">        if (value == 0 || other.value == 0){</span>
+<span class="fc" id="L76">            return false;</span>
+        }
+<span class="fc bfc" id="L78" title="All 2 branches covered.">        return this.value == other.value;</span>
+    }
+
+    /**
+     * Merges this cell with another one. Neither cell changes: the result is a new cell
+     * whose value is twice the value of this cell.
+     *
+     * @param other the cell to merge with
+     * @return a new cell with twice the value of this cell
+     * @throws NullPointerException     if {@code other} is {@code null}
+     * @throws IllegalArgumentException if the cells cannot merge (see {@link #canMergeWith(Cell)}),
+     *                                  or if the merged value does not fit in an {@code int}
+     */
+    public Cell mergeWith(Cell other) {
+<span class="fc bfc" id="L92" title="All 2 branches covered.">        if (other == null){</span>
+<span class="fc" id="L93">            throw new NullPointerException(&quot;other shouldn't be null&quot;);</span>
+        }
+<span class="fc bfc" id="L95" title="All 2 branches covered.">        if (value + other.value &lt; 0){      //value &gt; Integer.MAX_VALUE / 2</span>
+<span class="fc" id="L96">            throw new IllegalArgumentException(&quot;Merged values overflow&quot;);</span>
+        }
+<span class="pc bpc" id="L98" title="1 of 2 branches missed.">        if (!canMergeWith(other)){</span>
+<span class="nc" id="L99">            throw new IllegalArgumentException(&quot;Cells cannot be merged&quot;);</span>
+        }
+<span class="fc" id="L101">        return new Cell (value + other.value);      //at this point value==other.value</span>
+    }
+
+    /**
+     * Two cells are equal if and only if they have the same value.
+     *
+     * @param o the object to compare with
+     * @return {@code true} if {@code o} is a cell with the same value as this cell
+     */
+    @Override
+    public boolean equals(Object o) {
+<span class="fc bfc" id="L112" title="All 2 branches covered.">        if (this == o) {</span>
+<span class="fc" id="L113">            return true;</span>
+        }
+<span class="fc bfc" id="L115" title="All 4 branches covered.">        if (o == null || getClass() != o.getClass()) {</span>
+<span class="fc" id="L116">            return false;</span>
+        }
+<span class="fc" id="L118">        Cell other = (Cell) o;</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">        return value == other.value;</span>
+    }
+
+    /**
+     * Returns a hash code consistent with {@link #equals(Object)}.
+     *
+     * @return the hash code of this cell
+     */
+    @Override
+    public int hashCode() {
+<span class="fc" id="L129">        return Integer.hashCode(value);</span>
+    }
+
+    /**
+     * Returns {@code &quot;.&quot;} for an empty cell, and the value of the cell otherwise.
+     *
+     * @return a string representation of this cell
+     */
+    @Override
+    public String toString() {
+<span class="fc bfc" id="L139" title="All 2 branches covered.">        return isEmpty() ? &quot;.&quot; : String.valueOf(value);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
