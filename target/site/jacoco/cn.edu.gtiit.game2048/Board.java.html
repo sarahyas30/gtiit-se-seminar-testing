@@ -99,7 +99,7 @@ public final class Board {
      * @throws NullPointerException     if {@code random} is {@code null}
      */
 <span class="fc" id="L101">    public Board(int size, Random random) {</span>
-<span class="fc bfc" id="L102" title="All 2 branches covered.">        if (size &lt; 0) {</span>
+<span class="fc bfc" id="L102" title="All 2 branches covered.">        if (size &lt;= 0) {</span>
 <span class="fc" id="L103">            throw new IllegalArgumentException(&quot;Board size must be positive: &quot; + size);</span>
         }
 <span class="fc" id="L105">        this.size = size;</span>

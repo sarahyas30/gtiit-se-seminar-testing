@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------
 Test set: cn.edu.gtiit.game2048.CellTest
 -------------------------------------------------------------------------------
-Tests run: 10, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.033 s <<< FAILURE! -- in cn.edu.gtiit.game2048.CellTest
-cn.edu.gtiit.game2048.CellTest.constructorRejectsNonPowerOfTwo -- Time elapsed: 0.003 s <<< FAILURE!
+Tests run: 10, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.032 s <<< FAILURE! -- in cn.edu.gtiit.game2048.CellTest
+cn.edu.gtiit.game2048.CellTest.constructorRejectsNonPowerOfTwo -- Time elapsed: 0.004 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
 	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)

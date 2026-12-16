@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------
 Test set: cn.edu.gtiit.game2048.BoardTest
 -------------------------------------------------------------------------------
-Tests run: 28, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 0.216 s <<< FAILURE! -- in cn.edu.gtiit.game2048.BoardTest
-cn.edu.gtiit.game2048.BoardTest.moveRightMergesTwoEqualTiles -- Time elapsed: 0.014 s <<< FAILURE!
+Tests run: 28, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 0.236 s <<< FAILURE! -- in cn.edu.gtiit.game2048.BoardTest
+cn.edu.gtiit.game2048.BoardTest.moveRightMergesTwoEqualTiles -- Time elapsed: 0.009 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <4> but was: <2>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -31,19 +31,8 @@ org.opentest4j.AssertionFailedError: array contents differ at index [2][0], expe
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 
-cn.edu.gtiit.game2048.BoardTest.constructorInvaildArguments -- Time elapsed: 0.002 s <<< FAILURE!
-org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
-	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
-	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
-	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
-	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3111)
-	at cn.edu.gtiit.game2048.BoardTest.constructorInvaildArguments(BoardTest.java:85)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-
-cn.edu.gtiit.game2048.BoardTest.boardsEquality -- Time elapsed: 0.002 s <<< FAILURE!
-org.opentest4j.AssertionFailedError: expected: <1252573874> but was: <1136039453>
+cn.edu.gtiit.game2048.BoardTest.boardsEquality -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <1136039329> but was: <638519936>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
 	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
