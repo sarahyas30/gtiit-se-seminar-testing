@@ -55,6 +55,7 @@ class BoardTest {
         assertThrows(NullPointerException.class, ()->Board.of(new int[][]{{2}}, null));
 
         assertThrows(IllegalArgumentException.class, ()->Board.of(new int[][]{{2}, {0}}));
+        assertThrows(IllegalArgumentException.class, ()->Board.of(new int[0][0]));
         assertThrows(IllegalArgumentException.class, ()->Board.of(new int[][]{{3, 0}, {0, 0}}));
     }
 
@@ -136,7 +137,11 @@ class BoardTest {
         b.setCell(1, 0, new Cell(16));
         assertEquals(16, b.getCell(1, 0).getValue());
         assertThrows(IndexOutOfBoundsException.class, ()->b.getCell(-1, 0));
+        assertThrows(IndexOutOfBoundsException.class, ()->b.getCell(0, -1));
         assertThrows(IndexOutOfBoundsException.class, ()->b.getCell(0, b.getSize()));
+        assertThrows(IndexOutOfBoundsException.class, ()->b.getCell(b.getSize(), 0));
+        assertThrows(IndexOutOfBoundsException.class, ()->b.getCell(0, b.getSize()+1));
+        assertThrows(IndexOutOfBoundsException.class, ()->b.getCell(b.getSize()+1, 0));
         //ensuring that the cell didn't change its value after an exception
         assertThrows(IllegalArgumentException.class, ()->b.setCell(0,0, null));
         assertEquals(2, b.getCell(0, 0).getValue());
@@ -200,6 +205,10 @@ class BoardTest {
         Board b4 = Board.of(new int[][]{{2, 2}, {4, 16}});
         assertFalse(b4.isWinningBoard());
         assertFalse(b4.isLosingBoard());
+
+        Board b5 = Board.of(new int[][]{{2, 4}, {2, 16}});
+        assertFalse(b5.isWinningBoard());
+        assertFalse(b5.isLosingBoard());
     }
 
 
@@ -595,36 +604,95 @@ class BoardTest {
         assertArrayEquals(valuesOf(copy), valuesOf(board));
     }
 
+    @Test
+    @DisplayName("move with input null throws an exception")
+    void moveNull(){
+        Board b = new Board(2);
+        assertThrows(NullPointerException.class, ()->b.move(null));
+    }
+
 
 
     // --------- equals ---------
     @Test
-    @DisplayName("boards with the same cells and score are equal; changing a cell breaks equality")
+    @DisplayName("equal boards have the same cells, score and size and same hashCode")
     void boardsEquality(){
         Board b1 = Board.of(new int[][]{
-                {2, 0, 0 ,0},
+                {4, 0, 0 ,0},
+                {2, 0, 0, 0},
                 {0, 0, 0, 0},
-                {4, 0, 0, 0},
-                {0, 0, 0, 0},
-        });
-
-        Board b2 = Board.of(new int[][]{
-                {2, 0, 0 ,0},
-                {0, 0, 0, 0},
-                {4, 0, 0, 0},
                 {0, 0, 0, 0},
         });
 
-        assertTrue(b1.equals(b2));
+        assertTrue(b1.equals(b1));   //an object is equal to itself
+        assertFalse(b1.equals(null));    //o shouldn't be null
+        assertFalse(b1.equals(1));   //different class types
+
+
+
+        Board b3 = Board.of(new int[][]{
+                {2, 0, 0 ,0},
+                {2, 0, 0, 0},
+                {2, 0, 0, 0},
+                {0, 0, 0, 0},
+        });
+
+        b3.moveUp();
+        assertFalse(b1.equals(b3));   //b3 and b1 have the same cells and size but different scores
+        assertEquals(b1.hashCode(), b3.hashCode());
+
+        Board b4 = new Board(1);
+        assertFalse(b1.equals(b4));   //different sizes
+        assertNotEquals(b1.hashCode(), b4.hashCode());
+
+
+        Board b2 = new Board(b1);
+        assertTrue(b1.equals(b2));      //copy constructor should make an "equal" copy of the board
         assertTrue(b2.equals(b1));
+        assertEquals(b1.hashCode(), b2.hashCode());
 
-        b2.setCell(0, 0, new Cell(0));
+        b2.setCell(0, 0, new Cell(8));     //different cells result in inequality
         assertFalse(b1.equals(b2));
         assertFalse(b2.equals(b1));
-
-
-        Board b3 = new Board(b1);
-        assertTrue(b1.equals(b3));
-        assertFalse(b2.equals(b3));
+        assertNotEquals(b1.hashCode(), b2.hashCode());
     }
+
+
+    // --------- toString ---------
+    @Test
+    @DisplayName("toString shows the score and the cells")
+    void toStringShowsScoreAndCells() {
+        String s = Board.of(new int[][]{{2, 0}, {0, 1024}}).toString();
+        assertTrue(s.startsWith("Score: 0\n"));
+        assertTrue(s.contains("     2|"));
+        assertTrue(s.contains("  1024|"));
+        assertTrue(s.contains("+------+------+"));
+    }
+
+
+    //--------- addRandomTile ---------
+
+    @Test
+    @DisplayName("addRandomTile on a full board returns false and changes nothing")
+    void addRandomTileOnFullBoardReturnsFalse() {
+        int[][] v = {{2, 4}, {8, 16}};
+        Board b = Board.of(v);
+        assertFalse(b.addRandomTile());
+        assertArrayEquals(v, valuesOf(b));
+    }
+
+    @Test
+    @DisplayName("addRandomTile fills exactly one of several empty cells")
+    void addRandomTileFillsOneOfSeveralEmptyCells() {
+        Board b = Board.of(new int[][]{{2, 0}, {0, 4}});   // two empty cells
+
+        assertTrue(b.addRandomTile());
+
+        assertEquals(1, b.getEmptyPositions().size());   // exactly one cell was filled
+        assertEquals(2, b.getCell(0, 0).getValue());     // existing tiles unchanged
+        assertEquals(4, b.getCell(1, 1).getValue());
+        assertEquals(0, b.getScore());
+    }
+
+
 }

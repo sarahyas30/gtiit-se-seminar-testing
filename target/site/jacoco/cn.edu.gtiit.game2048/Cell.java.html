@@ -95,8 +95,8 @@ public final class Cell {
 <span class="fc bfc" id="L95" title="All 2 branches covered.">        if (value + other.value &lt; 0){      //value &gt; Integer.MAX_VALUE / 2</span>
 <span class="fc" id="L96">            throw new IllegalArgumentException(&quot;Merged values overflow&quot;);</span>
         }
-<span class="pc bpc" id="L98" title="1 of 2 branches missed.">        if (!canMergeWith(other)){</span>
-<span class="nc" id="L99">            throw new IllegalArgumentException(&quot;Cells cannot be merged&quot;);</span>
+<span class="fc bfc" id="L98" title="All 2 branches covered.">        if (!canMergeWith(other)){</span>
+<span class="fc" id="L99">            throw new IllegalArgumentException(&quot;Cells cannot be merged&quot;);</span>
         }
 <span class="fc" id="L101">        return new Cell (value + other.value);      //at this point value==other.value</span>
     }

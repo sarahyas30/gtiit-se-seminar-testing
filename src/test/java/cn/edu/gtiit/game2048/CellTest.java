@@ -52,6 +52,7 @@ class CellTest {
     @DisplayName("cells with different values cannot merge")
     void cannotMergeCellsWithDifferentValue() {
         assertFalse(new Cell(2).canMergeWith(new Cell(4)));
+        assertThrows(IllegalArgumentException.class, () -> new Cell(2).mergeWith(new Cell(4)));
     }
 
     @Test

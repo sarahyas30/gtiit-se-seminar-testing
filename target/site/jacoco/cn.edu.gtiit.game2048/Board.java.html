@@ -162,8 +162,8 @@ public final class Board {
 <span class="fc" id="L162">        Objects.requireNonNull(values, &quot;values cannot be null&quot;);</span>
 <span class="fc" id="L163">        Objects.requireNonNull(random, &quot;random cannot be null&quot;);</span>
 <span class="fc" id="L164">        int n = values.length;</span>
-<span class="pc bpc" id="L165" title="1 of 2 branches missed.">        if (n == 0) {</span>
-<span class="nc" id="L166">            throw new IllegalArgumentException(&quot;values cannot be empty&quot;);</span>
+<span class="fc bfc" id="L165" title="All 2 branches covered.">        if (n == 0) {</span>
+<span class="fc" id="L166">            throw new IllegalArgumentException(&quot;values cannot be empty&quot;);</span>
         }
 <span class="fc" id="L168">        Cell[][] cells = new Cell[n][n];</span>
 <span class="fc bfc" id="L169" title="All 2 branches covered.">        for (int r = 0; r &lt; n; r++) {</span>
@@ -242,7 +242,7 @@ public final class Board {
      * @throws IndexOutOfBoundsException if the position is outside the board
      */
     private void validatePosition(int row, int col) {
-<span class="pc bpc" id="L245" title="2 of 8 branches missed.">        if (row &lt; 0 || row &gt;= size || col &lt; 0 || col &gt;= size) {</span>
+<span class="fc bfc" id="L245" title="All 8 branches covered.">        if (row &lt; 0 || row &gt;= size || col &lt; 0 || col &gt;= size) {</span>
 <span class="fc" id="L246">            throw new IndexOutOfBoundsException(String.format(</span>
 <span class="fc" id="L247">                    &quot;Position (%d, %d) is out of bounds for a board of size %d&quot;, row, col, size));</span>
         }
@@ -335,8 +335,8 @@ public final class Board {
 <span class="fc" id="L335">                    return false;</span>
                 }
                 // lower neighbour
-<span class="pc bpc" id="L338" title="1 of 4 branches missed.">                if (r + 1 &lt; size &amp;&amp; current.canMergeWith(grid[r + 1][c])) {</span>
-<span class="nc" id="L339">                    return false;</span>
+<span class="fc bfc" id="L338" title="All 4 branches covered.">                if (r + 1 &lt; size &amp;&amp; current.canMergeWith(grid[r + 1][c])) {</span>
+<span class="fc" id="L339">                    return false;</span>
                 }
             }
         }
@@ -351,8 +351,8 @@ public final class Board {
      * @throws NullPointerException if {@code direction} is {@code null}
      */
     public boolean move(Direction direction) {
-<span class="pc bpc" id="L354" title="1 of 2 branches missed.">        if (direction == null){</span>
-<span class="nc" id="L355">            throw new NullPointerException(&quot;direction cannot be null&quot;);</span>
+<span class="fc bfc" id="L354" title="All 2 branches covered.">        if (direction == null){</span>
+<span class="fc" id="L355">            throw new NullPointerException(&quot;direction cannot be null&quot;);</span>
         }
 <span class="pc bpc" id="L357" title="1 of 4 branches missed.">        return switch (direction){</span>
 <span class="fc" id="L358">            case LEFT -&gt; moveLeft();</span>
@@ -574,16 +574,16 @@ public final class Board {
      */
     @Override
     public boolean equals(Object o) {
-<span class="pc bpc" id="L577" title="1 of 2 branches missed.">        if (this == o) {</span>
-<span class="nc" id="L578">            return true;</span>
+<span class="fc bfc" id="L577" title="All 2 branches covered.">        if (this == o) {</span>
+<span class="fc" id="L578">            return true;</span>
         }
-<span class="pc bpc" id="L580" title="2 of 4 branches missed.">        if (o == null || getClass() != o.getClass()) {</span>
-<span class="nc" id="L581">            return false;</span>
+<span class="fc bfc" id="L580" title="All 4 branches covered.">        if (o == null || getClass() != o.getClass()) {</span>
+<span class="fc" id="L581">            return false;</span>
         }
 <span class="fc" id="L583">        Board other = (Board) o;</span>
 <span class="pc bpc" id="L584" title="1 of 4 branches missed.">        return size == other.size</span>
                 &amp;&amp; score == other.score
-<span class="fc bfc" id="L586" title="All 2 branches covered.">                &amp;&amp; Arrays.deepEquals(grid, other.grid);</span>
+<span class="pc bpc" id="L586" title="1 of 2 branches missed.">                &amp;&amp; Arrays.deepEquals(grid, other.grid);</span>
     }
 
     /**
@@ -593,7 +593,7 @@ public final class Board {
      */
     @Override
     public int hashCode() {
-<span class="nc" id="L596">        return Objects.hash(size, score, grid);</span>
+<span class="fc" id="L596">        return Objects.hash(size, score, grid);</span>
     }
 
     /**
@@ -603,20 +603,20 @@ public final class Board {
      */
     @Override
     public String toString() {
-<span class="nc" id="L606">        StringBuilder sb = new StringBuilder();</span>
-<span class="nc" id="L607">        sb.append(&quot;Score: &quot;).append(score).append('\n');</span>
-<span class="nc" id="L608">        String separator = &quot;+&quot; + &quot;------+&quot;.repeat(size) + &quot;\n&quot;;</span>
-<span class="nc bnc" id="L609" title="All 2 branches missed.">        for (int r = 0; r &lt; size; r++) {</span>
-<span class="nc" id="L610">            sb.append(separator).append('|');</span>
-<span class="nc bnc" id="L611" title="All 2 branches missed.">            for (int c = 0; c &lt; size; c++) {</span>
-<span class="nc" id="L612">                Cell cell = grid[r][c];</span>
-<span class="nc bnc" id="L613" title="All 2 branches missed.">                sb.append(cell.isEmpty() ? &quot;      &quot; : String.format(&quot;%6d&quot;, cell.getValue()));</span>
-<span class="nc" id="L614">                sb.append('|');</span>
+<span class="fc" id="L606">        StringBuilder sb = new StringBuilder();</span>
+<span class="fc" id="L607">        sb.append(&quot;Score: &quot;).append(score).append('\n');</span>
+<span class="fc" id="L608">        String separator = &quot;+&quot; + &quot;------+&quot;.repeat(size) + &quot;\n&quot;;</span>
+<span class="fc bfc" id="L609" title="All 2 branches covered.">        for (int r = 0; r &lt; size; r++) {</span>
+<span class="fc" id="L610">            sb.append(separator).append('|');</span>
+<span class="fc bfc" id="L611" title="All 2 branches covered.">            for (int c = 0; c &lt; size; c++) {</span>
+<span class="fc" id="L612">                Cell cell = grid[r][c];</span>
+<span class="fc bfc" id="L613" title="All 2 branches covered.">                sb.append(cell.isEmpty() ? &quot;      &quot; : String.format(&quot;%6d&quot;, cell.getValue()));</span>
+<span class="fc" id="L614">                sb.append('|');</span>
             }
-<span class="nc" id="L616">            sb.append('\n');</span>
+<span class="fc" id="L616">            sb.append('\n');</span>
         }
-<span class="nc" id="L618">        sb.append(separator);</span>
-<span class="nc" id="L619">        return sb.toString();</span>
+<span class="fc" id="L618">        sb.append(separator);</span>
+<span class="fc" id="L619">        return sb.toString();</span>
     }
 
     // ======================= NESTED TYPES =======================
