@@ -36,7 +36,7 @@ public final class Cell {
 <span class="fc bfc" id="L36" title="All 2 branches covered.">        if (value &lt; 0) {</span>
 <span class="fc" id="L37">            throw new IllegalArgumentException(&quot;Cell value cannot be negative: &quot; + value);</span>
         }
-<span class="fc bfc" id="L39" title="All 4 branches covered.">        if (value &gt; 0 &amp;&amp; value % 2 != 0) {</span>
+<span class="pc bpc" id="L39" title="1 of 6 branches missed.">        if (value &gt; 0 &amp;&amp; (value == 1 || Integer.bitCount(value) != 1)) {</span>
 <span class="fc" id="L40">            throw new IllegalArgumentException(&quot;Cell value must be a power of two &gt;= 2: &quot; + value);</span>
         }
 <span class="fc" id="L42">        this.value = value;</span>

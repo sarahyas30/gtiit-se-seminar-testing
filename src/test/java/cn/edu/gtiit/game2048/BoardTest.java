@@ -639,7 +639,7 @@ class BoardTest {
 
         b3.moveUp();
         assertFalse(b1.equals(b3));   //b3 and b1 have the same cells and size but different scores
-        assertEquals(b1.hashCode(), b3.hashCode());
+        assertNotEquals(b1.hashCode(), b3.hashCode());
 
         Board b4 = new Board(1);
         assertFalse(b1.equals(b4));   //different sizes

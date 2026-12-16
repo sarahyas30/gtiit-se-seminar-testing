@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------
 Test set: cn.edu.gtiit.game2048.BoardTest
 -------------------------------------------------------------------------------
-Tests run: 28, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 0.236 s <<< FAILURE! -- in cn.edu.gtiit.game2048.BoardTest
-cn.edu.gtiit.game2048.BoardTest.moveRightMergesTwoEqualTiles -- Time elapsed: 0.009 s <<< FAILURE!
+Tests run: 28, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 0.282 s <<< FAILURE! -- in cn.edu.gtiit.game2048.BoardTest
+cn.edu.gtiit.game2048.BoardTest.moveRightMergesTwoEqualTiles -- Time elapsed: 0.019 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <4> but was: <2>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -15,7 +15,7 @@ org.opentest4j.AssertionFailedError: expected: <4> but was: <2>
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 
-cn.edu.gtiit.game2048.BoardTest.moveDownSlidesTilesWithoutMerging -- Time elapsed: 0.003 s <<< FAILURE!
+cn.edu.gtiit.game2048.BoardTest.moveDownSlidesTilesWithoutMerging -- Time elapsed: 0.004 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: array contents differ at index [2][0], expected: <2> but was: <4>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -31,20 +31,20 @@ org.opentest4j.AssertionFailedError: array contents differ at index [2][0], expe
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 
-cn.edu.gtiit.game2048.BoardTest.boardsEquality -- Time elapsed: 0.003 s <<< FAILURE!
-org.opentest4j.AssertionFailedError: expected: <1136039329> but was: <638519936>
+cn.edu.gtiit.game2048.BoardTest.boardsEquality -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <1136039329> but was: <1890300075>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
 	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
 	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
 	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
 	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:527)
-	at cn.edu.gtiit.game2048.BoardTest.boardsEquality(BoardTest.java:642)
+	at cn.edu.gtiit.game2048.BoardTest.boardsEquality(BoardTest.java:652)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 
-cn.edu.gtiit.game2048.BoardTest.moveUpMergesEachTileOnlyOnce -- Time elapsed: 0.002 s <<< FAILURE!
+cn.edu.gtiit.game2048.BoardTest.moveUpMergesEachTileOnlyOnce -- Time elapsed: 0.001 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: array contents differ at index [0][3], expected: <4> but was: <8>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
