@@ -1,6 +1,6 @@
 # Lab report: Testing and Debugging 2048
 
-Team members:
+Team members: Sara Yassin
 
 ## 1. Metrics
 
@@ -8,9 +8,9 @@ Fill in one row per stage. Use the figures for `Cell` and `Board` (the reports e
 
 | Stage (tag) | Tests (passing / total) | Cell: instr. / branch coverage | Board: instr. / branch coverage | Cell: mutation score | Board: mutation score |
 |---|---|---|---|---|---|
-| Baseline (`tests-v1`) | | | | n/a | n/a |
-| After improving coverage (`tests-v2`) | | | | n/a | n/a |
-| After fixing bugs (`fixed`) | | | | | |
+| Baseline (`tests-v1`) | 24 / 34 |  96% / 96% | 90% / 89% | n/a | n/a |
+| After improving coverage (`tests-v2`) | 27 / 38 | 100% / 100% | 99% / 96% | n/a | n/a |
+| After fixing bugs (`fixed`) |  |  |  |  |  |
 | Final (`final`) | | | | | |
 
 ## 2. Bugs found

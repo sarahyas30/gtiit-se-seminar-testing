@@ -127,7 +127,10 @@ public final class Board {
         this.size = other.size;
         this.random = other.random;
         this.score = other.score;
-        this.grid = other.grid.clone();
+        this.grid = new Cell[size][size];
+        for (int i = 0; i < other.size; i++){
+            this.grid[i] = other.grid[i].clone();
+        }
     }
 
     /**
