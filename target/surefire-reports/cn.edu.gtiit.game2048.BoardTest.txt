@@ -1,17 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: cn.edu.gtiit.game2048.BoardTest
 -------------------------------------------------------------------------------
-Tests run: 28, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.188 s <<< FAILURE! -- in cn.edu.gtiit.game2048.BoardTest
-cn.edu.gtiit.game2048.BoardTest.boardsEquality -- Time elapsed: 0.009 s <<< FAILURE!
-org.opentest4j.AssertionFailedError: expected: <61106930> but was: <873209046>
-	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
-	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
-	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:527)
-	at cn.edu.gtiit.game2048.BoardTest.boardsEquality(BoardTest.java:652)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-
+Tests run: 28, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.196 s -- in cn.edu.gtiit.game2048.BoardTest

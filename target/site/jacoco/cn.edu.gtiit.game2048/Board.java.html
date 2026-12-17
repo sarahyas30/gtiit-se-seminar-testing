@@ -599,7 +599,7 @@ public final class Board {
      */
     @Override
     public int hashCode() {
-<span class="fc" id="L602">        return Objects.hash(size, score, grid);</span>
+<span class="fc" id="L602">        return Objects.hash(size, score, Arrays.deepHashCode(grid));</span>
     }
 
     /**
