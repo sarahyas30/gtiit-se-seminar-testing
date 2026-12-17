@@ -511,7 +511,7 @@ public final class Board {
 <span class="fc bfc" id="L511" title="All 2 branches covered.">        for (int col = 0; col &lt; size; col++) {</span>
             // Collect the column, from bottom to top
 <span class="fc" id="L513">            List&lt;Cell&gt; line = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L514" title="All 2 branches covered.">            for (int row = 0; row &lt; size; row++) {</span>
+<span class="fc bfc" id="L514" title="All 2 branches covered.">            for (int row = size - 1; row &gt;= 0; row--) {</span>
 <span class="fc" id="L515">                line.add(grid[row][col]);</span>
             }
             // Remove the empty cells
