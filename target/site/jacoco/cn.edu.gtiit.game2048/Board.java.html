@@ -440,7 +440,7 @@ public final class Board {
 <span class="fc bfc" id="L440" title="All 4 branches covered.">                if (i + 1 &lt; tiles.size() &amp;&amp; tiles.get(i).canMergeWith(tiles.get(i + 1))) {</span>
 <span class="fc" id="L441">                    Cell mergedCell = tiles.get(i).mergeWith(tiles.get(i + 1));</span>
 <span class="fc" id="L442">                    merged.add(mergedCell);</span>
-<span class="fc" id="L443">                    score += tiles.get(i).getValue();</span>
+<span class="fc" id="L443">                    score += mergedCell.getValue();</span>
 <span class="fc" id="L444">                    i += 2;</span>
 <span class="fc" id="L445">                } else {</span>
 <span class="fc" id="L446">                    merged.add(tiles.get(i));</span>
