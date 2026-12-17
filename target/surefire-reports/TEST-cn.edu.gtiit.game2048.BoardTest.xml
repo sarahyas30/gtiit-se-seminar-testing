@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="cn.edu.gtiit.game2048.BoardTest" time="0.238" tests="28" errors="0" skipped="0" failures="3">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="cn.edu.gtiit.game2048.BoardTest" time="0.27" tests="28" errors="0" skipped="0" failures="2">
   <properties>
     <property name="java.specification.version" value="21"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -15,7 +15,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="US"/>
     <property name="sun.boot.library.path" value="C:\Users\Sara\.jdks\temurin-21.0.12.1\bin"/>
-    <property name="sun.java.command" value="C:\Users\Sara\AppData\Local\Temp\surefire5987328352780537503\surefirebooter-20261217072528446_3.jar C:\Users\Sara\AppData\Local\Temp\surefire5987328352780537503 2026-12-17T07-25-28_077-jvmRun1 surefire-20261217072528446_1tmp surefire_0-20261217072528446_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\Sara\AppData\Local\Temp\surefire13169598761882133996\surefirebooter-20261217074319537_3.jar C:\Users\Sara\AppData\Local\Temp\surefire13169598761882133996 2026-12-17T07-43-19_341-jvmRun1 surefire-20261217074319537_1tmp surefire_0-20261217074319537_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="C:\Users\Sara\Seminar\testing\gtiit-se-seminar-testing\target\test-classes;C:\Users\Sara\Seminar\testing\gtiit-se-seminar-testing\target\classes;C:\Users\Sara\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.0\junit-jupiter-5.10.0.jar;C:\Users\Sara\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.0\junit-jupiter-api-5.10.0.jar;C:\Users\Sara\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Sara\.m2\repository\org\junit\platform\junit-platform-commons\1.10.0\junit-platform-commons-1.10.0.jar;C:\Users\Sara\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.0\junit-jupiter-params-5.10.0.jar;C:\Users\Sara\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.0\junit-jupiter-engine-5.10.0.jar;C:\Users\Sara\.m2\repository\org\junit\platform\junit-platform-launcher\1.10.0\junit-platform-launcher-1.10.0.jar;C:\Users\Sara\.m2\repository\org\junit\platform\junit-platform-engine\1.10.0\junit-platform-engine-1.10.0.jar;C:\Users\Sara\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Sara\.m2\repository\org\assertj\assertj-core\3.24.2\assertj-core-3.24.2.jar;C:\Users\Sara\.m2\repository\net\bytebuddy\byte-buddy\1.12.21\byte-buddy-1.12.21.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -30,7 +30,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\Sara\AppData\Local\Temp\surefire5987328352780537503\surefirebooter-20261217072528446_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\Sara\AppData\Local\Temp\surefire13169598761882133996\surefirebooter-20261217074319537_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="21.0.12.1+1-LTS"/>
@@ -60,18 +60,18 @@
     <property name="java.class.version" value="65.0"/>
     <property name="maven.test.failure.ignore" value="true"/>
   </properties>
-  <testcase name="moveDownMergesEachTileOnlyOnce" classname="cn.edu.gtiit.game2048.BoardTest" time="0.06"/>
+  <testcase name="moveDownMergesEachTileOnlyOnce" classname="cn.edu.gtiit.game2048.BoardTest" time="0.063"/>
   <testcase name="moveLeftMergesTwoEqualTiles" classname="cn.edu.gtiit.game2048.BoardTest" time="0.004"/>
   <testcase name="setCellReplacesCellWithoutChangingScore" classname="cn.edu.gtiit.game2048.BoardTest" time="0.01"/>
   <testcase name="moveUpSlidesTilesWithoutMerging" classname="cn.edu.gtiit.game2048.BoardTest" time="0.002"/>
-  <testcase name="moveRightMergesTwoEqualTiles" classname="cn.edu.gtiit.game2048.BoardTest" time="0.001"/>
-  <testcase name="ofWithInvalidInputs" classname="cn.edu.gtiit.game2048.BoardTest" time="0.004"/>
+  <testcase name="moveRightMergesTwoEqualTiles" classname="cn.edu.gtiit.game2048.BoardTest" time="0.002"/>
+  <testcase name="ofWithInvalidInputs" classname="cn.edu.gtiit.game2048.BoardTest" time="0.003"/>
   <testcase name="isWinningAndLosingBoard" classname="cn.edu.gtiit.game2048.BoardTest" time="0.003"/>
-  <testcase name="constructorWithAValidSizeTest" classname="cn.edu.gtiit.game2048.BoardTest" time="0.017"/>
-  <testcase name="emptyCellsTest" classname="cn.edu.gtiit.game2048.BoardTest" time="0.011"/>
-  <testcase name="addRandomTileFillsOneOfSeveralEmptyCells" classname="cn.edu.gtiit.game2048.BoardTest" time="0.001"/>
+  <testcase name="constructorWithAValidSizeTest" classname="cn.edu.gtiit.game2048.BoardTest" time="0.024"/>
+  <testcase name="emptyCellsTest" classname="cn.edu.gtiit.game2048.BoardTest" time="0.01"/>
+  <testcase name="addRandomTileFillsOneOfSeveralEmptyCells" classname="cn.edu.gtiit.game2048.BoardTest" time="0.002"/>
   <testcase name="oneByOneBoardHasOneTile" classname="cn.edu.gtiit.game2048.BoardTest" time="0.001"/>
-  <testcase name="moveDownMergesTwoEqualTiles" classname="cn.edu.gtiit.game2048.BoardTest" time="0.001"/>
+  <testcase name="moveDownMergesTwoEqualTiles" classname="cn.edu.gtiit.game2048.BoardTest" time="0.002"/>
   <testcase name="moveDownSlidesTilesWithoutMerging" classname="cn.edu.gtiit.game2048.BoardTest" time="0.013">
     <failure message="array contents differ at index [2][0], expected: &lt;2&gt; but was: &lt;4&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: array contents differ at index [2][0], expected: <2> but was: <4>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
@@ -89,13 +89,13 @@
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 ]]></failure>
   </testcase>
-  <testcase name="moveNull" classname="cn.edu.gtiit.game2048.BoardTest" time="0.001"/>
-  <testcase name="constructorInvaildArguments" classname="cn.edu.gtiit.game2048.BoardTest" time="0.002"/>
-  <testcase name="ofCreatesTheGivenBoard" classname="cn.edu.gtiit.game2048.BoardTest" time="0.0"/>
-  <testcase name="addRandomTileOnFullBoardReturnsFalse" classname="cn.edu.gtiit.game2048.BoardTest" time="0.001"/>
+  <testcase name="moveNull" classname="cn.edu.gtiit.game2048.BoardTest" time="0.002"/>
+  <testcase name="constructorInvaildArguments" classname="cn.edu.gtiit.game2048.BoardTest" time="0.004"/>
+  <testcase name="ofCreatesTheGivenBoard" classname="cn.edu.gtiit.game2048.BoardTest" time="0.002"/>
+  <testcase name="addRandomTileOnFullBoardReturnsFalse" classname="cn.edu.gtiit.game2048.BoardTest" time="0.002"/>
   <testcase name="moveLeftSlidesTilesWithoutMerging" classname="cn.edu.gtiit.game2048.BoardTest" time="0.001"/>
   <testcase name="defaultConstructorTest" classname="cn.edu.gtiit.game2048.BoardTest" time="0.001"/>
-  <testcase name="boardsEquality" classname="cn.edu.gtiit.game2048.BoardTest" time="0.004">
+  <testcase name="boardsEquality" classname="cn.edu.gtiit.game2048.BoardTest" time="0.003">
     <failure message="expected: &lt;1252573874&gt; but was: &lt;247196596&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <1252573874> but was: <247196596>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -111,26 +111,10 @@
   </testcase>
   <testcase name="moveUpMergesTwoEqualTiles" classname="cn.edu.gtiit.game2048.BoardTest" time="0.001"/>
   <testcase name="toStringShowsScoreAndCells" classname="cn.edu.gtiit.game2048.BoardTest" time="0.006"/>
-  <testcase name="moveRightSlidesTilesWithoutMerging" classname="cn.edu.gtiit.game2048.BoardTest" time="0.001"/>
+  <testcase name="moveRightSlidesTilesWithoutMerging" classname="cn.edu.gtiit.game2048.BoardTest" time="0.002"/>
   <testcase name="copyIsEqualButIndependent" classname="cn.edu.gtiit.game2048.BoardTest" time="0.001"/>
-  <testcase name="moveUpMergesEachTileOnlyOnce" classname="cn.edu.gtiit.game2048.BoardTest" time="0.002">
-    <failure message="array contents differ at index [0][3], expected: &lt;4&gt; but was: &lt;8&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: array contents differ at index [0][3], expected: <4> but was: <8>
-	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-	at org.junit.jupiter.api.AssertArrayEquals.failArraysNotEqual(AssertArrayEquals.java:440)
-	at org.junit.jupiter.api.AssertArrayEquals.assertArrayEquals(AssertArrayEquals.java:241)
-	at org.junit.jupiter.api.AssertArrayEquals.assertArrayElementsEqual(AssertArrayEquals.java:364)
-	at org.junit.jupiter.api.AssertArrayEquals.assertArrayEquals(AssertArrayEquals.java:346)
-	at org.junit.jupiter.api.AssertArrayEquals.assertArrayEquals(AssertArrayEquals.java:159)
-	at org.junit.jupiter.api.AssertArrayEquals.assertArrayEquals(AssertArrayEquals.java:155)
-	at org.junit.jupiter.api.Assertions.assertArrayEquals(Assertions.java:1452)
-	at cn.edu.gtiit.game2048.BoardTest.moveUpMergesEachTileOnlyOnce(BoardTest.java:453)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-]]></failure>
-  </testcase>
-  <testcase name="getMaxValueReturnsLargestTile" classname="cn.edu.gtiit.game2048.BoardTest" time="0.0"/>
-  <testcase name="moveLeftMergesEachTileOnlyOnce" classname="cn.edu.gtiit.game2048.BoardTest" time="0.002"/>
+  <testcase name="moveUpMergesEachTileOnlyOnce" classname="cn.edu.gtiit.game2048.BoardTest" time="0.001"/>
+  <testcase name="getMaxValueReturnsLargestTile" classname="cn.edu.gtiit.game2048.BoardTest" time="0.002"/>
+  <testcase name="moveLeftMergesEachTileOnlyOnce" classname="cn.edu.gtiit.game2048.BoardTest" time="0.001"/>
   <testcase name="moveRightMergesEachTileOnlyOnce" classname="cn.edu.gtiit.game2048.BoardTest" time="0.001"/>
 </testsuite>

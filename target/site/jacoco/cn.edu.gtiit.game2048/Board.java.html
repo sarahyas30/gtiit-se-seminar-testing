@@ -476,26 +476,29 @@ public final class Board {
             }
             // Merge each tile into the previous one when possible, starting at the top edge
 <span class="fc" id="L478">            List&lt;Cell&gt; merged = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L479" title="All 2 branches covered.">            for (Cell tile : tiles) {</span>
-<span class="fc" id="L480">                int last = merged.size() - 1;</span>
-<span class="fc bfc" id="L481" title="All 4 branches covered.">                if (last &gt;= 0 &amp;&amp; merged.get(last).canMergeWith(tile)) {</span>
-<span class="fc" id="L482">                    Cell mergedCell = merged.get(last).mergeWith(tile);</span>
-<span class="fc" id="L483">                    merged.set(last, mergedCell);</span>
-<span class="fc" id="L484">                    score += mergedCell.getValue();</span>
-<span class="fc" id="L485">                } else {</span>
-<span class="fc" id="L486">                    merged.add(tile);</span>
+<span class="fc" id="L479">            boolean wasMerged = false;</span>
+<span class="fc bfc" id="L480" title="All 2 branches covered.">            for (Cell tile : tiles) {</span>
+<span class="fc" id="L481">                int last = merged.size() - 1;</span>
+<span class="fc bfc" id="L482" title="All 6 branches covered.">                if (last &gt;= 0 &amp;&amp; !wasMerged &amp;&amp; merged.get(last).canMergeWith(tile)) {</span>
+<span class="fc" id="L483">                    Cell mergedCell = merged.get(last).mergeWith(tile);</span>
+<span class="fc" id="L484">                    merged.set(last, mergedCell);</span>
+<span class="fc" id="L485">                    score += mergedCell.getValue();</span>
+<span class="fc" id="L486">                    wasMerged = true;</span>
+<span class="fc" id="L487">                } else {</span>
+<span class="fc" id="L488">                    merged.add(tile);</span>
+<span class="fc" id="L489">                    wasMerged = false;</span>
                 }
-<span class="fc" id="L488">            }</span>
+<span class="fc" id="L491">            }</span>
             // Fill up with empty cells
-<span class="fc bfc" id="L490" title="All 2 branches covered.">            while (merged.size() &lt; size) {</span>
-<span class="fc" id="L491">                merged.add(Cell.EMPTY);</span>
+<span class="fc bfc" id="L493" title="All 2 branches covered.">            while (merged.size() &lt; size) {</span>
+<span class="fc" id="L494">                merged.add(Cell.EMPTY);</span>
             }
             // Write the column back, from top to bottom
-<span class="fc bfc" id="L494" title="All 2 branches covered.">            for (int row = 0; row &lt; size; row++) {</span>
-<span class="fc" id="L495">                grid[row][col] = merged.get(row);</span>
+<span class="fc bfc" id="L497" title="All 2 branches covered.">            for (int row = 0; row &lt; size; row++) {</span>
+<span class="fc" id="L498">                grid[row][col] = merged.get(row);</span>
             }
         }
-<span class="pc bpc" id="L498" title="1 of 2 branches missed.">        return !this.equals(previous);</span>
+<span class="pc bpc" id="L501" title="1 of 2 branches missed.">        return !this.equals(previous);</span>
     }
 
     /**
@@ -504,44 +507,44 @@ public final class Board {
      * @return {@code true} if the board changed
      */
     public boolean moveDown() {
-<span class="fc" id="L507">        Board previous = new Board(this);</span>
-<span class="fc bfc" id="L508" title="All 2 branches covered.">        for (int col = 0; col &lt; size; col++) {</span>
+<span class="fc" id="L510">        Board previous = new Board(this);</span>
+<span class="fc bfc" id="L511" title="All 2 branches covered.">        for (int col = 0; col &lt; size; col++) {</span>
             // Collect the column, from bottom to top
-<span class="fc" id="L510">            List&lt;Cell&gt; line = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L511" title="All 2 branches covered.">            for (int row = 0; row &lt; size; row++) {</span>
-<span class="fc" id="L512">                line.add(grid[row][col]);</span>
+<span class="fc" id="L513">            List&lt;Cell&gt; line = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L514" title="All 2 branches covered.">            for (int row = 0; row &lt; size; row++) {</span>
+<span class="fc" id="L515">                line.add(grid[row][col]);</span>
             }
             // Remove the empty cells
-<span class="fc" id="L515">            List&lt;Cell&gt; tiles = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L516" title="All 2 branches covered.">            for (Cell cell : line) {</span>
-<span class="fc bfc" id="L517" title="All 2 branches covered.">                if (!cell.isEmpty()) {</span>
-<span class="fc" id="L518">                    tiles.add(cell);</span>
+<span class="fc" id="L518">            List&lt;Cell&gt; tiles = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L519" title="All 2 branches covered.">            for (Cell cell : line) {</span>
+<span class="fc bfc" id="L520" title="All 2 branches covered.">                if (!cell.isEmpty()) {</span>
+<span class="fc" id="L521">                    tiles.add(cell);</span>
                 }
-<span class="fc" id="L520">            }</span>
+<span class="fc" id="L523">            }</span>
             // Merge equal neighbours, starting at the bottom edge
-<span class="fc" id="L522">            List&lt;Cell&gt; merged = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L523">            int i = 0;</span>
-<span class="fc bfc" id="L524" title="All 2 branches covered.">            while (i &lt; tiles.size()) {</span>
-<span class="fc bfc" id="L525" title="All 4 branches covered.">                if (i + 1 &lt; tiles.size() &amp;&amp; tiles.get(i).canMergeWith(tiles.get(i + 1))) {</span>
-<span class="fc" id="L526">                    Cell mergedCell = tiles.get(i).mergeWith(tiles.get(i + 1));</span>
-<span class="fc" id="L527">                    merged.add(mergedCell);</span>
-<span class="fc" id="L528">                    score += mergedCell.getValue();</span>
-<span class="fc" id="L529">                    i += 2;</span>
-<span class="fc" id="L530">                } else {</span>
-<span class="fc" id="L531">                    merged.add(tiles.get(i));</span>
-<span class="fc" id="L532">                    i++;</span>
+<span class="fc" id="L525">            List&lt;Cell&gt; merged = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L526">            int i = 0;</span>
+<span class="fc bfc" id="L527" title="All 2 branches covered.">            while (i &lt; tiles.size()) {</span>
+<span class="fc bfc" id="L528" title="All 4 branches covered.">                if (i + 1 &lt; tiles.size() &amp;&amp; tiles.get(i).canMergeWith(tiles.get(i + 1))) {</span>
+<span class="fc" id="L529">                    Cell mergedCell = tiles.get(i).mergeWith(tiles.get(i + 1));</span>
+<span class="fc" id="L530">                    merged.add(mergedCell);</span>
+<span class="fc" id="L531">                    score += mergedCell.getValue();</span>
+<span class="fc" id="L532">                    i += 2;</span>
+<span class="fc" id="L533">                } else {</span>
+<span class="fc" id="L534">                    merged.add(tiles.get(i));</span>
+<span class="fc" id="L535">                    i++;</span>
                 }
             }
             // Fill up with empty cells
-<span class="fc bfc" id="L536" title="All 2 branches covered.">            while (merged.size() &lt; size) {</span>
-<span class="fc" id="L537">                merged.add(Cell.EMPTY);</span>
+<span class="fc bfc" id="L539" title="All 2 branches covered.">            while (merged.size() &lt; size) {</span>
+<span class="fc" id="L540">                merged.add(Cell.EMPTY);</span>
             }
             // Write the column back, from bottom to top
-<span class="fc bfc" id="L540" title="All 2 branches covered.">            for (int k = 0; k &lt; size; k++) {</span>
-<span class="fc" id="L541">                grid[size - 1 - k][col] = merged.get(k);</span>
+<span class="fc bfc" id="L543" title="All 2 branches covered.">            for (int k = 0; k &lt; size; k++) {</span>
+<span class="fc" id="L544">                grid[size - 1 - k][col] = merged.get(k);</span>
             }
         }
-<span class="pc bpc" id="L544" title="1 of 2 branches missed.">        return !this.equals(previous);</span>
+<span class="pc bpc" id="L547" title="1 of 2 branches missed.">        return !this.equals(previous);</span>
     }
 
     // ======================= RANDOM TILES =======================
@@ -554,16 +557,16 @@ public final class Board {
      *         (in which case the board does not change)
      */
     public boolean addRandomTile() {
-<span class="fc" id="L557">        List&lt;Position&gt; empty = new ArrayList&lt;&gt;(getEmptyPositions());</span>
-<span class="fc bfc" id="L558" title="All 2 branches covered.">        if (empty.isEmpty()) {</span>
-<span class="fc" id="L559">            return false;</span>
+<span class="fc" id="L560">        List&lt;Position&gt; empty = new ArrayList&lt;&gt;(getEmptyPositions());</span>
+<span class="fc bfc" id="L561" title="All 2 branches covered.">        if (empty.isEmpty()) {</span>
+<span class="fc" id="L562">            return false;</span>
         }
         // Sort the positions so that a seeded Random always picks the same cell
-<span class="fc" id="L562">        empty.sort(Comparator.comparingInt(Position::row).thenComparingInt(Position::col));</span>
-<span class="fc" id="L563">        Position position = empty.get(random.nextInt(empty.size()));</span>
-<span class="pc bpc" id="L564" title="1 of 2 branches missed.">        int value = random.nextInt(10) &gt; 9 ? 4 : 2;</span>
-<span class="fc" id="L565">        grid[position.row()][position.col()] = new Cell(value);</span>
-<span class="fc" id="L566">        return true;</span>
+<span class="fc" id="L565">        empty.sort(Comparator.comparingInt(Position::row).thenComparingInt(Position::col));</span>
+<span class="fc" id="L566">        Position position = empty.get(random.nextInt(empty.size()));</span>
+<span class="pc bpc" id="L567" title="1 of 2 branches missed.">        int value = random.nextInt(10) &gt; 9 ? 4 : 2;</span>
+<span class="fc" id="L568">        grid[position.row()][position.col()] = new Cell(value);</span>
+<span class="fc" id="L569">        return true;</span>
     }
 
     // ======================= OBJECT METHODS =======================
@@ -577,16 +580,16 @@ public final class Board {
      */
     @Override
     public boolean equals(Object o) {
-<span class="fc bfc" id="L580" title="All 2 branches covered.">        if (this == o) {</span>
-<span class="fc" id="L581">            return true;</span>
+<span class="fc bfc" id="L583" title="All 2 branches covered.">        if (this == o) {</span>
+<span class="fc" id="L584">            return true;</span>
         }
-<span class="fc bfc" id="L583" title="All 4 branches covered.">        if (o == null || getClass() != o.getClass()) {</span>
-<span class="fc" id="L584">            return false;</span>
+<span class="fc bfc" id="L586" title="All 4 branches covered.">        if (o == null || getClass() != o.getClass()) {</span>
+<span class="fc" id="L587">            return false;</span>
         }
-<span class="fc" id="L586">        Board other = (Board) o;</span>
-<span class="fc bfc" id="L587" title="All 4 branches covered.">        return size == other.size</span>
+<span class="fc" id="L589">        Board other = (Board) o;</span>
+<span class="fc bfc" id="L590" title="All 4 branches covered.">        return size == other.size</span>
                 &amp;&amp; score == other.score
-<span class="fc bfc" id="L589" title="All 2 branches covered.">                &amp;&amp; Arrays.deepEquals(grid, other.grid);</span>
+<span class="fc bfc" id="L592" title="All 2 branches covered.">                &amp;&amp; Arrays.deepEquals(grid, other.grid);</span>
     }
 
     /**
@@ -596,7 +599,7 @@ public final class Board {
      */
     @Override
     public int hashCode() {
-<span class="fc" id="L599">        return Objects.hash(size, score, grid);</span>
+<span class="fc" id="L602">        return Objects.hash(size, score, grid);</span>
     }
 
     /**
@@ -606,20 +609,20 @@ public final class Board {
      */
     @Override
     public String toString() {
-<span class="fc" id="L609">        StringBuilder sb = new StringBuilder();</span>
-<span class="fc" id="L610">        sb.append(&quot;Score: &quot;).append(score).append('\n');</span>
-<span class="fc" id="L611">        String separator = &quot;+&quot; + &quot;------+&quot;.repeat(size) + &quot;\n&quot;;</span>
-<span class="fc bfc" id="L612" title="All 2 branches covered.">        for (int r = 0; r &lt; size; r++) {</span>
-<span class="fc" id="L613">            sb.append(separator).append('|');</span>
-<span class="fc bfc" id="L614" title="All 2 branches covered.">            for (int c = 0; c &lt; size; c++) {</span>
-<span class="fc" id="L615">                Cell cell = grid[r][c];</span>
-<span class="fc bfc" id="L616" title="All 2 branches covered.">                sb.append(cell.isEmpty() ? &quot;      &quot; : String.format(&quot;%6d&quot;, cell.getValue()));</span>
-<span class="fc" id="L617">                sb.append('|');</span>
+<span class="fc" id="L612">        StringBuilder sb = new StringBuilder();</span>
+<span class="fc" id="L613">        sb.append(&quot;Score: &quot;).append(score).append('\n');</span>
+<span class="fc" id="L614">        String separator = &quot;+&quot; + &quot;------+&quot;.repeat(size) + &quot;\n&quot;;</span>
+<span class="fc bfc" id="L615" title="All 2 branches covered.">        for (int r = 0; r &lt; size; r++) {</span>
+<span class="fc" id="L616">            sb.append(separator).append('|');</span>
+<span class="fc bfc" id="L617" title="All 2 branches covered.">            for (int c = 0; c &lt; size; c++) {</span>
+<span class="fc" id="L618">                Cell cell = grid[r][c];</span>
+<span class="fc bfc" id="L619" title="All 2 branches covered.">                sb.append(cell.isEmpty() ? &quot;      &quot; : String.format(&quot;%6d&quot;, cell.getValue()));</span>
+<span class="fc" id="L620">                sb.append('|');</span>
             }
-<span class="fc" id="L619">            sb.append('\n');</span>
+<span class="fc" id="L622">            sb.append('\n');</span>
         }
-<span class="fc" id="L621">        sb.append(separator);</span>
-<span class="fc" id="L622">        return sb.toString();</span>
+<span class="fc" id="L624">        sb.append(separator);</span>
+<span class="fc" id="L625">        return sb.toString();</span>
     }
 
     // ======================= NESTED TYPES =======================
@@ -627,8 +630,8 @@ public final class Board {
     /**
      * The four directions in which tiles can move.
      */
-<span class="fc" id="L630">    public enum Direction {</span>
-<span class="fc" id="L631">        UP, DOWN, LEFT, RIGHT</span>
+<span class="fc" id="L633">    public enum Direction {</span>
+<span class="fc" id="L634">        UP, DOWN, LEFT, RIGHT</span>
     }
 
     /**
@@ -637,10 +640,10 @@ public final class Board {
      * @param row the row (0 is the top row)
      * @param col the column (0 is the leftmost column)
      */
-<span class="fc" id="L640">    public record Position(int row, int col) {</span>
+<span class="fc" id="L643">    public record Position(int row, int col) {</span>
         @Override
         public String toString() {
-<span class="nc" id="L643">            return &quot;(&quot; + row + &quot;, &quot; + col + &quot;)&quot;;</span>
+<span class="nc" id="L646">            return &quot;(&quot; + row + &quot;, &quot; + col + &quot;)&quot;;</span>
         }
     }
 }
